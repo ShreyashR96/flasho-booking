@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Pixel-matched Flasho Green from public/flasho-logo.png (#258D43) */
+  --color-flasho-50: #f0f9f2;
+  --color-flasho-100: #d9f2df;
+  --color-flasho-200: #b5e5c1;
+  --color-flasho-300: #82d198;
+  --color-flasho-400: #4cb96a;
+  --color-flasho-500: #2ea34f;
+  --color-flasho-600: #258d43;
+  --color-flasho-700: #1d7336;
+  --color-flasho-800: #175a2b;
+  --color-flasho-900: #134a24;
+
+  /* Deep Navy accent matching flasho.services theme-color (#1a1a2e) */
+  --color-ink-900: #1a1a2e;
+}
+
+body {
+  background-color: #f6f8f7;
+  color: #1a1a2e;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #258d43;
+  box-shadow: 0 0 0 2px rgba(37, 141, 67, 0.14);
+}
+
+@keyframes flasho-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f2 25%, #e5ebe7 50%, #f1f5f2 75%);
+  background-size: 200% 100%;
+  animation: flasho-shimmer 1.4s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
